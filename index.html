@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>鍥炴敹绠＄悊鐪嬫澘</title>
+<title>回收管理看板</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,49 +58,49 @@
 <body>
 <div class="header">
   <div>
-    <h1>鍥炴敹绠＄悊鐪嬫澘</h1>
-    <div class="sub">MKT_2026骞村洖鏀剁鐞哶S3 路 鑷姩鐢熸垚</div>
+    <h1>回收管理看板</h1>
+    <div class="sub">MKT_2026年回收管理_S3 · 自动生成</div>
   </div>
   <div class="meta">
-    <span class="total">鎬昏褰?10,968 鏉?/span>
-    <span>鏁版嵁鏃ユ湡锛?{dateStr}锛?{wk}锛?/span>
-    <span>鏈€杩戞湁 Pending 鏁版嵁鐨勬湀浠斤細2026-12</span>
+    <span class="total">总记录 10,968 条</span>
+    <span>数据日期：2026-12-17（W51）</span>
+    <span>最近有 Pending 数据的月份：2026-12</span>
   </div>
 </div>
 <div class="container">
   <div class="kpi-grid">
-    <div class="kpi-card total"><div class="kpi-label">鎬昏褰?/div><div class="kpi-value">10,968</div><div class="kpi-sub">Pending + InTransit + Delivered</div></div>
-    <div class="kpi-card pending"><div class="kpi-label">寰呭洖鏀?Pending</div><div class="kpi-value">1,695</div><div class="kpi-sub">鍗犳€婚噺 15.5%</div></div>
-    <div class="kpi-card transit"><div class="kpi-label">鍦ㄩ€?InTransit</div><div class="kpi-value">137</div><div class="kpi-sub">鍗犳€婚噺 1.2%</div></div>
-    <div class="kpi-card delivered"><div class="kpi-label">宸插洖鏀?Delivered</div><div class="kpi-value">9,136</div><div class="kpi-sub">鍗犳€婚噺 83.3%</div></div>
+    <div class="kpi-card total"><div class="kpi-label">总记录</div><div class="kpi-value">10,968</div><div class="kpi-sub">Pending + InTransit + Delivered</div></div>
+    <div class="kpi-card pending"><div class="kpi-label">待回收 Pending</div><div class="kpi-value">1,695</div><div class="kpi-sub">占总量 15.5%</div></div>
+    <div class="kpi-card transit"><div class="kpi-label">在途 InTransit</div><div class="kpi-value">137</div><div class="kpi-sub">占总量 1.2%</div></div>
+    <div class="kpi-card delivered"><div class="kpi-label">已回收 Delivered</div><div class="kpi-value">9,136</div><div class="kpi-sub">占总量 83.3%</div></div>
   </div>
   <div class="charts-row">
-    <div class="chart-card"><div class="chart-title">鐗╂祦鐘舵€佸垎甯?/div><div class="chart-wrapper" style="height:230px;"><canvas id="statusDonut"></canvas></div></div>
-    <div class="chart-card"><div class="chart-title">鏈洖鏀惰鍗曠被鍨嬶紙Pending + InTransit锛?/div><div class="chart-wrapper" style="height:230px;"><canvas id="orderTypeDonut"></canvas></div></div>
-    <div class="chart-card"><div class="chart-title">鏈洖鏀?SKU 鍒嗗竷锛堟í鍚戞潯褰級</div><div class="chart-wrapper" style="height:230px;"><canvas id="skuBar"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">物流状态分布</div><div class="chart-wrapper" style="height:230px;"><canvas id="statusDonut"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">未回收订单类型（Pending + InTransit）</div><div class="chart-wrapper" style="height:230px;"><canvas id="orderTypeDonut"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">未回收 SKU 分布（横向条形）</div><div class="chart-wrapper" style="height:230px;"><canvas id="skuBar"></canvas></div></div>
   </div>
   <div class="full-card">
-    <div class="chart-title">SKU 鏄庣粏琛?- Pending / InTransit / 灏忚 / 鍗犳€婚噺</div>
+    <div class="chart-title">SKU 明细表 — Pending / InTransit / 小计 / 占总量</div>
     <div class="month-table-wrap">
     <table>
-      <thead><tr><th>SKU</th><th class="num">Pending</th><th class="num">InTransit</th><th class="num">灏忚锛堟湭鍥炴敹锛?/th><th class="num">Delivered</th><th style="min-width:160px;">鍗犳€婚噺姣斾緥</th><th class="num">鎬昏</th></tr></thead>
+      <thead><tr><th>SKU</th><th class="num">Pending</th><th class="num">InTransit</th><th class="num">小计（未回收）</th><th class="num">Delivered</th><th style="min-width:160px;">占总量比例</th><th class="num">总计</th></tr></thead>
       <tbody id="skuTableBody"></tbody>
     </table>
     </div>
   </div>
 
   <div class="full-card">
-    <div class="chart-title">鍚?SKU 鏈堝害 Pending 鏁版嵁锛堝彲鎸夊勾浠?鏈堜唤鏌ョ湅锛?/div>
+    <div class="chart-title">各 SKU 月度 Pending 数据（可按年份/月份查看）</div>
     <div class="controls">
-      <label>骞翠唤</label><select id="monthYear"></select>
-      <label>鏈堜唤</label><select id="monthMonth"></select>
-      <span class="hint">鏌辩姸鍥撅細鎵€閫夋湀浠藉悇 SKU 鐨?Pending 鏁伴噺锛涜〃鏍煎惈鍗犳瘮銆?/span>
+      <label>年份</label><select id="monthYear"></select>
+      <label>月份</label><select id="monthMonth"></select>
+      <span class="hint">柱状图：所选月份各 SKU 的 Pending 数量；表格含逐月明细。</span>
     </div>
     <div class="charts-row" style="grid-template-columns:1fr 1.2fr;margin-bottom:0;">
       <div class="chart-wrapper" style="height:300px;"><canvas id="skuMonthBar"></canvas></div>
       <div class="month-table-wrap">
       <table>
-        <thead><tr><th>SKU</th><th class="num">鏈湀 Pending</th><th class="num">鍗犳湰鏈堟瘮</th><th style="min-width:130px;">鍗犳湰鏈堟瘮鏉″舰</th></tr></thead>
+        <thead><tr><th>SKU</th><th class="num">本月 Pending</th><th class="num">占本月比</th><th style="min-width:130px;">占本月比条形</th></tr></thead>
         <tbody id="monthTableBody"></tbody>
       </table>
       </div>
@@ -108,17 +108,17 @@
   </div>
 
   <div class="full-card">
-    <div class="chart-title">姣忓懆 Pending 瓒嬪娍锛堟寜 SKU锛屽彲鎸夊勾浠?鏈堜唤鍒囨崲锛?/div>
+    <div class="chart-title">每周 Pending 趋势（按 SKU，可按年份/月份切换）</div>
     <div class="controls">
-      <label>骞翠唤</label><select id="weekYear"></select>
-      <label>鏈堜唤</label><select id="weekMonth"></select>
-      <span class="hint">榛樿鏄剧ず鏈€杩戞湁鏁版嵁鐨勬湀浠斤紱鍒囨崲鍚庡嵆鏃跺埛鏂般€?/span>
+      <label>年份</label><select id="weekYear"></select>
+      <label>月份</label><select id="weekMonth"></select>
+      <span class="hint">默认显示最近有数据的月份；切换后即时刷新。</span>
     </div>
     <div class="chart-wrapper" style="height:320px;"><canvas id="weeklyLine"></canvas></div>
-    <div class="hint" id="weekEmpty" style="display:none;">鎵€閫夋湀浠芥殏鏃?Pending 鍛ㄦ暟鎹?/div>
+    <div class="hint" id="weekEmpty" style="display:none;">所选月份暂无 Pending 周数据</div>
   </div>
 </div>
-<div class="footer">鑷姩鐢熸垚 路 2026-12-17 路 鏁版嵁鏉ユ簮锛氶涔?MKT_2026骞村洖鏀剁鐞哶S3</div>
+<div class="footer">自动生成 · 2026-12-17 · 数据来源：飞书 MKT_2026年回收管理_S3</div>
 <script>
 const SKU_COLORS = {'Yarbo body':'#6366f1','Yarbo body_FX':'#f59e0b','m1 module':'#10b981','battery':'#3b82f6','docking station':'#ec4899','mpro module':'#8b5cf6','S1 module':'#14b8a6','m1 module_FX':'#f97316','b1 module':'#a78bfa','trimmer':'#94a3b8','Yarbo Core Accessory':'#0ea5e9','docking station 2 in 1':'#f43f5e','Yarbo body_23':'#a5b4fc','Yarbo body_24':'#818cf8','m1 module_23':'#6ee7b7','m1 module_24':'#34d399','battery_23':'#93c5fd','battery_24':'#60a5fa','docking station_23':'#f9a8d4','docking station_24':'#f472b6','mpro module_23':'#c4b5fd','mpro module_24':'#a78bfa','S1 module_23':'#5eead4','S1 module_24':'#2dd4bf','b1 module_23':'#c4b5fd','b1 module_24':'#a78bfa','trimmer_23':'#cbd5e1','trimmer_24':'#94a3b8','unknown':'#94a3b8'};
 const skuByStatus = {"Pending":{"m1 module":242,"S1 module":38,"b1 module":14,"Yarbo body":723,"docking station 2 in 1":38,"battery":186,"mpro module":163,"C010030004-FX-SH":1,"docking station":98,"docking station_23":1,"m1 module_23":1,"B010070054":5,"B010070072":1,"y-rtk-ant-pro":2,"y-hrt-ant-mt":3,"A050020485":12,"y-halow-ant-rover":1,"B010070161":8,"B010070092":28,"BodyRTKAntenna":1,"RTK‑ANT‑REP‑SVC":1,"B010070440":2,"y-lm-cover":1,"y-cover":1,"y-raz-blade-blt":2,"y-cut-disc-blt":2,"B010070104":13,"Yarbo body_23":9,"y-bt-ant":1,"S1 module_23":5,"trimmer":7,"Yarbo Core Accessory":1,"y-rtk-ant":2,"B010070103":12,"B010070119":6,"B010070149":2,"B010070093":4,"R-T-M-S-C":2,"B010070053":4,"C010120011":7,"B010070051":1,"C010120016":1,"B010070060":4,"B010070231":2,"B010070369":1,"B010070106":1,"B010070115":1,"C010120022":3,"B010070062":1,"B010070079":2,"B010070078":1,"B010070089":1,"B010070063":1,"B010070294":1,"B010070280":2,"B010070279":1,"A020060006":1,"B010070193":1,"B010070255":1,"B010070199":1,"B010070095":1,"B010070127":2,"B010070138":1,"B010070139":1,"B010070140":1,"B010070141":1,"B010070040":1,"B010070160":2,"B010070206":1,"B010070058":1,"B010070059":1,"B010070132":1,"B010070107":1,"B010070130":1,"battery_23":1},"InTransit":{"S1 module":8,"m1 module":21,"Yarbo body":69,"battery":18,"docking station 2 in 1":5,"docking station":6,"mpro module":6,"B010070119":1,"b1 module":1,"B010070089":1,"S1 module_23":1},"Delivered":{"battery":754,"Yarbo body":4583,"b1 module":99,"m1 module":1631,"docking station":467,"mpro module":693,"S1 module":457,"docking station 2 in 1":156,"docking station_23":7,"B010070092":99,"B010070095":2,"m1 module_23":11,"Yarbo body_23":21,"y-hrt-ant-mt":1,"C010120022":2,"Yarbo Core Accessory":4,"y-poe-adpt":1,"SAM module":2,"trimmer":60,"B010070104":13,"B010070103":9,"B010070119":5,"B010070053":5,"B010070287":2,"B010070161":3,"C010160001":12,"B010070106":1,"B010070105":3,"S1 module_23":3,"B010070277":1,"B010070093":3,"B010070057":1,"B010070054":1,"B010070052":2,"battery_23":13,"B010070078":1,"B010070061":1,"B010070107":1,"B010070089":2,"B010070082":1,"B010070050":2,"Plow Blade":1},"Cancelled":{"battery":3,"docking station 2 in 1":1,"m1 module":10,"Yarbo body":13,"mpro module":1}};
@@ -140,14 +140,14 @@ new Chart(document.getElementById('statusDonut').getContext('2d'), {
   type: 'doughnut',
   data: { labels: ['Pending','InTransit','Delivered'], datasets: [{ data: [1695,137,9136], backgroundColor: ['#f59e0b','#3b82f6','#10b981'], borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }] },
   options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: function(ctx){ return ' ' + ctx.label + ': ' + fmtNum(ctx.raw) + ' (' + (ctx.raw/totalNum*100).toFixed(1) + '%)'; } } } }, layout: { padding: { top: 6 } } },
-  plugins: [{ id: 'c1', afterDraw(chart) { const a=chart.chartArea; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; const c=chart.ctx; c.save(); c.font='bold 22px sans-serif'; c.fillStyle='#0f172a'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(fmtNum(totalNum),cx,cy-8); c.font='12px sans-serif'; c.fillStyle='#94a3b8'; c.fillText('鎬昏褰?,cx,cy+13); c.restore(); } }]
+  plugins: [{ id: 'c1', afterDraw(chart) { const a=chart.chartArea; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; const c=chart.ctx; c.save(); c.font='bold 22px sans-serif'; c.fillStyle='#0f172a'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(fmtNum(totalNum),cx,cy-8); c.font='12px sans-serif'; c.fillStyle='#94a3b8'; c.fillText('总记录',cx,cy+13); c.restore(); } }]
 });
 const orderTotal = 1832;
 new Chart(document.getElementById('orderTypeDonut').getContext('2d'), {
   type: 'doughnut',
   data: { labels: ['ToC','ToB','KOL'], datasets: [{ data: [854,969,9], backgroundColor: ['#6366f1','#f59e0b','#10b981'], borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }] },
   options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }, tooltip: { callbacks: { label: function(ctx){ return ' ' + ctx.label + ': ' + fmtNum(ctx.raw) + ' (' + (ctx.raw/orderTotal*100).toFixed(1) + '%)'; } } } }, layout: { padding: { top: 6 } } },
-  plugins: [{ id: 'c2', afterDraw(chart) { const a=chart.chartArea; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; const c=chart.ctx; c.save(); c.font='bold 22px sans-serif'; c.fillStyle='#0f172a'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(orderTotal),cx,cy-8); c.font='12px sans-serif'; c.fillStyle='#94a3b8'; c.fillText('鏈洖鏀舵€绘暟',cx,cy+13); c.restore(); } }]
+  plugins: [{ id: 'c2', afterDraw(chart) { const a=chart.chartArea; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; const c=chart.ctx; c.save(); c.font='bold 22px sans-serif'; c.fillStyle='#0f172a'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(orderTotal),cx,cy-8); c.font='12px sans-serif'; c.fillStyle='#94a3b8'; c.fillText('未回收总数',cx,cy+13); c.restore(); } }]
 });
 const pendingSkus = Object.entries(skuByStatus.Pending||{}).sort((a,b)=>b[1]-a[1]);
 const barLabels = pendingSkus.map(function(p){ return p[0]; });
@@ -177,7 +177,7 @@ allSkus.forEach(function(sku){
 });
 
 function fillYearSel(sel){ yearsList.forEach(function(y){ const o=document.createElement('option'); o.value=y; o.textContent=y; sel.appendChild(o); }); if(!yearsList.length){ const o=document.createElement('option'); o.value=String(new Date().getFullYear()); o.textContent=String(new Date().getFullYear()); sel.appendChild(o); } }
-function fillMonthSel(sel, selected){ for(let m=1;m<=12;m++){ const o=document.createElement('option'); o.value=pad2n(m); o.textContent=m+'鏈?; if(o.value===selected) o.selected=true; sel.appendChild(o); } }
+function fillMonthSel(sel, selected){ for(let m=1;m<=12;m++){ const o=document.createElement('option'); o.value=pad2n(m); o.textContent=m+'月'; if(o.value===selected) o.selected=true; sel.appendChild(o); } }
 function weeksOfMonth(y, m){
   const out=[]; const first=new Date(y, m-1, 1); const last=new Date(y, m, 0); const dayMs=86400000;
   for(let dt=+first; dt<=+last; dt+=dayMs){
@@ -232,7 +232,7 @@ function renderMonth(){
   const monthSum=rows.reduce(function(s,r){ return s+r.n; },0);
   if(monthChart){ monthChart.destroy(); monthChart=null; }
   const tb=document.getElementById('monthTableBody');
-  if(!rows.length){ tb.innerHTML='<tr><td colspan="4" class="empty">璇ユ湀浠芥殏鏃?Pending 鏁版嵁</td></tr>'; return; }
+  if(!rows.length){ tb.innerHTML='<tr><td colspan="4" class="empty">该月份暂无 Pending 数据</td></tr>'; return; }
   monthChart=new Chart(document.getElementById('skuMonthBar').getContext('2d'), {
     type: 'bar',
     data: { labels: rows.map(function(r){ return r.sku; }), datasets: [{ label: ym+' Pending', data: rows.map(function(r){ return r.n; }), backgroundColor: rows.map(function(r){ return skuColor(r.sku); }), borderWidth: 0, borderRadius: 4 }] },
